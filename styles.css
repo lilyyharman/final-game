@@ -1,0 +1,165 @@
+/* Confetti effect */
+.confetti {
+	position: fixed;
+	top: 0;
+	z-index: 9999;
+	border-radius: 2px;
+	opacity: 0.85;
+	pointer-events: none;
+	animation: confetti-fall 1.8s cubic-bezier(.62,.04,.36,1.02) forwards;
+}
+@keyframes confetti-fall {
+	0% { transform: translateY(-10vh) rotate(0deg); }
+	80% { opacity: 0.85; }
+	100% { transform: translateY(90vh) rotate(360deg); opacity: 0; }
+}
+/* Power-ups section at bottom, centered */
+.powers-section {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-top: 24px;
+	margin-bottom: 8px;
+}
+.powers-title {
+	font-size: 18px;
+	font-weight: 700;
+	margin-bottom: 8px;
+	color: #222;
+	letter-spacing: 0.5px;
+}
+.powers {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+:root{
+	--bg:#0b0c10;
+	--panel:#ffffff;
+	--ink:#111;
+	--muted:#626b7f;
+	--accent:#1e90ff;   /* UI accent */
+	--good:#0f9d58;     /* jerry can */
+	--bad:#e74c3c;      /* pollutant */
+	--chip:#f3f5f7;
+	--brand-yellow:#f4c542; /* starter can */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+	background: #f6f7fb; color:#111; display:flex; align-items:center; justify-content:center;
+}
+.app{
+	width:min(920px, 96vw);
+	background:var(--panel);
+	border-radius:20px; box-shadow:0 8px 30px rgba(16,24,40,.12);
+	padding:20px 22px 18px; position:relative; overflow:hidden;
+}
+
+/* Starter overlay */
+.starter{position:absolute; inset:0; background:#000; color:#fff; display:grid; place-items:center; z-index:50}
+.starter .inner{display:flex; flex-direction:column; align-items:center; gap:16px}
+.jerry-can{
+	width:72px;
+	height:72px;
+	border-radius:10px;
+	background:transparent;
+	position:relative;
+	box-shadow:none;
+}
+.brand{font-size:14px;opacity:.85}
+.play-btn{margin-top:4px;padding:10px 18px;background:var(--brand-yellow);border:none;border-radius:12px;color:#111;font-weight:800;cursor:pointer}
+.play-btn:active{transform:scale(.98)}
+
+/* Top Bar */
+.topbar{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
+.left-actions, .right-actions{display:flex; gap:8px; align-items:center}
+.right-actions{justify-content:flex-end}
+
+.iconbtn{
+	width:36px; height:36px; border-radius:12px; border:1px solid #e5e7eb; background:#fff; display:grid; place-items:center; cursor:pointer;
+	transition:transform .06s ease, box-shadow .2s ease; user-select:none;
+}
+.iconbtn:active{transform:scale(.96)}
+.iconbtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+
+.title{display:flex; gap:10px; align-items:center; justify-content:center; font-weight:800; letter-spacing:.2px}
+.title .can{font-size:20px}
+.title h1{font-size:22px; margin:0}
+
+/* HUD */
+.hud{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin:14px 0 12px}
+.stat{
+	background:var(--chip); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; min-height:44px;
+	font-weight:600; color:#0f172a; border:1px solid #e8ecf2; justify-content:space-between;
+}
+.stat small{display:block; font-weight:600; color:var(--muted); margin-right:6px}
+
+/* Lives hearts */
+.hearts{display:flex; gap:4px}
+.heart{font-size:18px; filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
+
+/* Game Area */
+.stage{background:#f2f4f8; border:2px dashed #d7dbe3; border-radius:16px; height:min(56vh, 460px); display:grid; place-items:center; padding:14px}
+.grid{
+	width:100%;
+	height:100%;
+	display:grid;
+	grid-template-columns:repeat(3, 1fr);
+	grid-template-rows:repeat(3, 1fr);
+	gap:12px;
+}
+.cell{background:#fff; border:1px solid #e9eef4; border-radius:14px; position:relative; overflow:hidden}
+.cell::after{content:""; position:absolute; inset:0; background:radial-gradient(120px 100px at 50% 120%, rgba(30,144,255,.08), transparent 60%)}
+
+.item{position:absolute; inset:0; display:grid; place-items:center; font-size:28px; cursor:pointer; user-select:none; animation:pop .12s ease-out}
+@keyframes pop{from{transform:scale(.85); opacity:.25} to{transform:scale(1); opacity:1}}
+.item .badge{position:absolute; top:8px; right:10px; font-size:11px; padding:2px 6px; border-radius:999px; background:#111; color:#fff}
+
+.item.can{color:var(--good)}
+.item.pollutant{color:var(--bad)}
+
+/* Feedback strip */
+.feedback{margin:10px 0 12px; height:26px; line-height:26px; color:#0b1220}
+.toast{display:inline-block; background:#0b1220; color:#fff; padding:4px 10px; border-radius:999px; font-size:13px; animation:fade .8s ease both}
+@keyframes fade{0%{opacity:0; transform:translateY(4px)} 20%{opacity:1; transform:translateY(0)} 100%{opacity:0; transform:translateY(-4px)}}
+
+/* Power-ups */
+.powers{display:flex; gap:10px; flex-wrap:wrap}
+.power{border:none; background:#111; color:#fff; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:700; letter-spacing:.2px}
+.power:disabled{opacity:.4; cursor:not-allowed}
+
+/* How-to-play block under power-ups */
+.howto{margin-top:12px; width:100%; display:flex; flex-direction:column; align-items:center; gap:8px}
+.howto-btn{border:none; background:transparent; color:var(--accent); font-weight:700; cursor:pointer; padding:6px 8px; border-radius:10px}
+.howto-btn:focus{outline:2px solid rgba(30,144,255,.12)}
+.howto-panel{width:100%; max-width:640px; background:#fff; border:1px solid #eef2f6; padding:10px 12px; border-radius:10px; color:#223; box-shadow:0 6px 18px rgba(16,24,40,.06)}
+.howto-panel h4{margin:0 0 6px}
+.howto-panel ul{margin:0; padding-left:18px}
+.howto-panel li{margin:6px 0; font-size:14px; color:#334155}
+
+/* Hidden state handled via [hidden] attribute */
+.howto-panel[hidden]{display:none}
+
+/* Modals */
+.modal{position:absolute; inset:0; background:rgba(11,12,16,.6); display:none; align-items:center; justify-content:center; z-index:30}
+.modal.show{display:flex}
+.card{background:#fff; width:min(520px, 90vw); border-radius:16px; padding:20px 18px; text-align:center; box-shadow:0 8px 30px rgba(16,24,40,.22)}
+.card h2{margin:6px 0 10px}
+.card p{margin:0 0 14px; color:#475569}
+.card .row{display:flex; gap:10px; justify-content:center}
+.btn{border:none; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:800}
+.btn.primary{background:var(--accent); color:#fff}
+.btn.light{background:#f2f4f7}
+
+/* Settings sheet */
+.sheet{position:absolute; left:16px; top:58px; background:#fff; border:1px solid #e6ebf2; border-radius:14px; padding:12px; width:240px; z-index:15; display:none}
+.sheet.show{display:block}
+.sheet h4{margin:0 0 6px; font-size:14px}
+.radio{display:flex; gap:6px; align-items:center; padding:6px 6px; border-radius:10px; cursor:pointer}
+.radio input{margin:0}
+.caption{font-size:12px; color:#64748b}

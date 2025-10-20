@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jerry Can Rush</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Starter overlay (yellow can, not spinning) -->
+    <div class="starter" id="starter">
+      <div class="inner">
+  <img class="jerry-can" aria-label="Jerry can" src="img/water-can-transparent.png" alt="Jerry can" style="width:80px;height:auto;" />
+        <div class="brand">charity: water</div>
+        <button class="play-btn" id="btnPlay">Play</button>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="left-actions">
+        <button class="iconbtn" id="btnSettings" title="Settings" aria-label="Settings">⚙️</button>
+      </div>
+      <div class="title">
+  <span class="can"><img src="img/water-can-transparent.png" alt="Water Can" style="width:28px;height:auto;vertical-align:middle;" /></span>
+        <h1>Jerry Can Rush</h1>
+  <span class="can"><img src="img/water-can-transparent.png" alt="Water Can" style="width:28px;height:auto;vertical-align:middle;" /></span>
+      </div>
+      <div class="right-actions">
+        <button class="iconbtn" id="btnPause" title="Pause/Play" aria-label="Pause">⏸️</button>
+        <button class="iconbtn" id="btnSound" title="Sound" aria-label="Sound">🔊</button>
+        <button class="iconbtn" id="btnRestart" title="Restart" aria-label="Restart">🔄</button>
+      </div>
+    </div>
+
+    <!-- Settings sheet -->
+    <div class="sheet" id="settingsSheet" role="dialog" aria-label="Settings">
+      <h4>Difficulty</h4>
+      <label class="radio"><input type="radio" name="diff" value="easy"> Easy <span class="caption">(slower spawns)</span></label>
+      <label class="radio"><input type="radio" name="diff" value="normal" checked> Normal</label>
+      <label class="radio"><input type="radio" name="diff" value="hard"> Hard <span class="caption">(faster, shorter life)</span></label>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="stat"><small>Score</small><div class="value" id="score">0</div></div>
+      <div class="stat"><small>Streak</small><div class="value" id="streak">0</div></div>
+      <div class="stat"><small>Time</small><div class="value" id="time">90</div></div>
+      <div class="stat" style="justify-content:space-between">
+        <div>
+          <small>Lives</small>
+          <div class="hearts" id="lives"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage -->
+    <div class="stage">
+      <div class="grid" id="grid" aria-label="Whack Grid"></div>
+    </div>
+
+    <!-- Feedback strip -->
+    <div class="feedback" id="feedback"></div>
+
+    <!-- Power-ups -->
+    <div class="powers-section">
+      <div class="powers-title">Power-ups</div>
+      <div class="powers">
+        <button class="power" id="pu2x">2× Points</button>
+        <button class="power" id="puTime">+10 secs</button>
+        <button class="power" id="puMagnet">Magnet 5s</button>
+        <button class="power" id="puLife">+1 Life</button>
+      </div>
+      <!-- How to play -->
+      <div class="howto">
+        <button class="howto-btn" id="btnHowTo" aria-expanded="false" aria-controls="howtoPanel">How to play</button>
+        <div class="howto-panel" id="howtoPanel" hidden>
+          <h4>How to play</h4>
+          <ul>
+            <li>Click or tap the water cans to collect points.</li>
+            <li>Avoid pollutants — clicking them costs a life.</li>
+            <li>Gain streaks for higher multipliers; reach 1000 points to win.</li>
+            <li>Use power-ups (unlock at milestones) to help: 2× points, extra time, magnet, or an extra life.</li>
+            <li>Game lasts 60 seconds. Try to score as much as you can!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="modalWin">
+      <div class="card">
+        <h2>🎉 You reached 1000 points!</h2>
+        <p>Awesome streaks. Want to go again?</p>
+        <div class="row">
+          <button class="btn primary" data-restart>Play again</button>
+          <button class="btn light" data-close>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalLose">
+      <div class="card">
+        <h2>💥 Game Over</h2>
+        <p>Pollutants drained your lives. Try a fresh run?</p>
+        <div class="row">
+          <button class="btn primary" data-restart>Restart</button>
+          <button class="btn light" data-close>Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+  <script src="confetti.js"></script>
+</body>
+</html>
+
